@@ -1,84 +1,127 @@
 %---------- Inleiding ---------------------------------------------------------
 
-% TODO: Is dit voorstel gebaseerd op een paper van Research Methods die je
-% vorig jaar hebt ingediend? Heb je daarbij eventueel samengewerkt met een
-% andere student?
-% Zo ja, haal dan de tekst hieronder uit commentaar en pas aan.
-
-%\paragraph{Opmerking}
-
-% Dit voorstel is gebaseerd op het onderzoeksvoorstel dat werd geschreven in het
-% kader van het vak Research Methods dat ik (vorig/dit) academiejaar heb
-% uitgewerkt (met medesturent VOORNAAM NAAM als mede-auteur).
-% 
-
 \section{Inleiding}%
 \label{sec:inleiding}
 
-Waarover zal je bachelorproef gaan? Introduceer het thema en zorg dat volgende zaken zeker duidelijk aanwezig zijn:
+Generatieve AI is in korte tijd een dagelijks werkinstrument geworden. Medewerkers gebruiken tools zoals ChatGPT, Copilot en Gemini om teksten te schrijven, code te debuggen of logbestanden samen te vatten, vaak via gratis of persoonlijke accounts. Daarbij komen klantgegevens, personeelsdata, broncode en zelfs netwerkconfiguraties en pentestresultaten in prompts terecht, die buiten de organisatie worden verwerkt. Uit een analyse van tienduizenden prompts van bedrijfsgebruikers blijkt dat 8,5\,\% potentieel gevoelige data bevatte, waarvan 6,9\,\% security-gerelateerd was~\autocite{HarmonicSecurity2025a}. Tegelijk bouwen bedrijven interne AI-assistenten en RAG-toepassingen die kwetsbaar zijn voor prompt injection: een verborgen instructie in een document of e-mail kan het model vertrouwelijke data laten prijsgeven of de systeemprompt laten lekken~\autocite{Greshake2023}.
 
-\begin{itemize}
-  \item kaderen thema
-  \item de doelgroep
-  \item de probleemstelling en (centrale) onderzoeksvraag
-  \item de onderzoeksdoelstelling
-\end{itemize}
+\begin{probleemstelling}
+  Dit onderzoek vertrekt vanuit het NOC/NetSec-team van Easi, waar de bachelorproef in het kader van de stage wordt uitgevoerd. Net als in de meeste organisaties praat elke gebruiker en applicatie er rechtstreeks met een AI-dienst: er is geen centraal punt waar toegang, beleid, filtering en logging van AI-verkeer samenkomen. Daardoor heeft het securityteam geen zicht op welke gevoelige gegevens (zoals credentials, IP-adressen, netwerkconfiguraties of klantinformatie) via prompts de organisatie verlaten, en zijn interne AI-toepassingen onvoldoende beschermd tegen promptaanvallen. Een volledig verbod is geen oplossing, omdat het gebruikers naar niet-goedgekeurde tools (shadow AI) duwt. Het NetSec-team heeft daarom nood aan een onderbouwde, technisch haalbare manier om AI-gebruik veilig toe te laten.
+\end{probleemstelling}
 
-Denk er aan: een typische bachelorproef is \textit{toegepast onderzoek}, wat betekent dat je start vanuit een concrete probleemsituatie in bedrijfscontext, een \textbf{casus}. Het is belangrijk om je onderwerp goed af te bakenen: je gaat voor die \textit{ene specifieke probleemsituatie} op zoek naar een goede oplossing, op basis van de huidige kennis in het vakgebied.
+De doelgroep van dit onderzoek is het NOC/NetSec-team van Easi en bij uitbreiding systeem- en netwerkbeheerders en securityteams die het gebruik van generatieve AI in hun organisatie moeten beheersen. Een mogelijke oplossing is een centrale AI-gateway: een tussenlaag waarlangs al het AI-verkeer loopt. Die gateway detecteert en maskeert gevoelige data vóór een prompt de organisatie verlaat, filtert promptaanvallen en ongewenste antwoorden, dwingt toegangsbeleid af en logt alle verzoeken centraal.
 
-De doelgroep moet ook concreet en duidelijk zijn, dus geen algemene of vaag gedefinieerde groepen zoals \emph{bedrijven}, \emph{developers}, \emph{Vlamingen}, enz. Je richt je in elk geval op it-professionals, een bachelorproef is geen populariserende tekst. Eén specifiek bedrijf (die te maken hebben met een concrete probleemsituatie) is dus beter dan \emph{bedrijven} in het algemeen.
+\begin{hoofdonderzoeksvraag}
+  In welke mate kan een centrale AI-gateway met datalekpreventie (detectie en pseudonimisering van gevoelige data) en promptbeveiliging (input- en outputguardrails) het lekken van bedrijfsgevoelige data en het slagen van prompt-injection-aanvallen binnen Easi verminderen, zonder de bruikbaarheid en responstijd voor medewerkers onaanvaardbaar te verslechteren?
+\end{hoofdonderzoeksvraag}
 
-Formuleer duidelijk de onderzoeksvraag! De begeleiders lezen nog steeds te veel voorstellen waarin we geen onderzoeksvraag terugvinden.
+Om de hoofdvraag meetbaar te maken, worden in de eerste fase van het onderzoek samen met het NetSec-team van Easi concrete aanvaardbaarheidsdrempels vastgelegd: een maximale extra latentie per verzoek (mediaan en 95e percentiel) en een maximale false-positive rate op legitieme prompts. Een configuratie van de gateway wordt als geslaagd beschouwd wanneer ze de attack success rate en het aandeel gelekte gevoelige data significant verlaagt ten opzichte van de baseline, en tegelijk binnen deze drempels blijft.
 
-Schrijf ook iets over de doelstelling. Wat zie je als het concrete eindresultaat van je onderzoek, naast de uitgeschreven scriptie? Is het een proof-of-concept, een rapport met aanbevelingen, \ldots Met welk eindresultaat kan je je bachelorproef als een succes beschouwen?
+\begin{deelvragenprobleemdomein}
+  \begin{enumerate}[label=P\arabic*., leftmargin=*]
+    \item Welke AI-tools en -toepassingen gebruiken medewerkers in een IT- en securitybedrijf zoals Easi, en via welke kanalen (webinterface, API, AI-functies in SaaS, IDE-plug-ins)?
+    \item Welke categorieën gevoelige data lopen het meeste risico om via prompts of uploads te lekken, zoals persoonsgegevens, credentials en API-keys, broncode, IP-adressen en netwerkconfiguraties, en klantinformatie?
+    \item Welke promptaanvallen zijn het meest relevant voor interne AI-assistenten: directe prompt injection, jailbreaks, indirecte injection via documenten of e-mails, of system prompt leakage?
+    \item Welke beperkingen hebben bestaande maatregelen zoals klassieke DLP, URL-filtering of een volledig AI-verbod?
+    \item Welke eisen stellen de AVG, NIS2 en de Europese AI-verordening aan het beheersen en loggen van AI-gebruik?
+  \end{enumerate}
+\end{deelvragenprobleemdomein}
+
+\begin{deelvragenoplossingsdomein}
+  \begin{enumerate}[label=O\arabic*., leftmargin=*]
+    \item Welke functies moet een AI-gateway minimaal bieden, zoals authenticatie via SSO, een model-allowlist, rate limiting, input- en outputfiltering en audit logging?
+    \item Hoe kan een open-source gateway (bv.\ LiteLLM met Open WebUI) veilig worden opgezet in een sandbox, met zowel een lokaal model (Ollama) als een publieke API erachter?
+    \item Welke detectietechniek voor gevoelige data presteert het best: regex en patronen, named entity recognition (bv.\ Microsoft Presidio) of een klein lokaal taalmodel als classifier? En welke reactie (blokkeren, maskeren/pseudonimiseren of waarschuwen) is het meest geschikt?
+    \item Welke guardrails beschermen het best tegen prompt injection, zoals NVIDIA NeMo Guardrails, LLM Guard en Llama Guard of Prompt Guard?
+    \item Hoe kan op netwerkniveau afgedwongen worden dat al het AI-verkeer via de gateway loopt (firewall- en DNS-regels), en hoe kunnen de logs (optioneel) naar een SIEM zoals Wazuh gestuurd worden met detectieregels voor lekpogingen en aanvallen?
+    \item Welke metrics meten de meerwaarde: detectiegraad (precision en recall) van gevoelige data, attack success rate van promptaanvallen, false-positive rate op legitieme prompts en extra latentie per verzoek?
+    \item Hoe kan automatisch gegenereerde, fictieve testdata (prompts met en zonder gevoelige gegevens, aanvalsprompts) een reproduceerbare en privacyveilige evaluatie mogelijk maken?
+    \item Hoe presteert de gateway tegenover een baseline zonder bescherming en tegenover een baseline met enkel klassieke maatregelen?
+    \item Welke combinatie van beschermingslagen biedt de beste afweging tussen bescherming, extra responstijd en false positives voor de eindgebruiker?
+  \end{enumerate}
+\end{deelvragenoplossingsdomein}
+
+\paragraph{Onderzoeksdoelstelling}
+
+Het concrete eindresultaat van deze bachelorproef is drieledig: (1) een werkende proof-of-concept van een AI-gateway in een sandboxomgeving, met de configuratie en scripts in een GitHub-repository; (2) een reproduceerbare, fictieve testset en meetopstelling; en (3) een onderbouwd advies voor het NetSec-team van Easi over welke combinatie van beschermingslagen het best aansluit bij hun noden. De bachelorproef is geslaagd wanneer de gateway voor elke configuratie objectief gemeten is op detectiegraad, attack success rate, false-positive rate en latentie, en wanneer op basis daarvan een gemotiveerde aanbeveling kan worden geformuleerd.
 
 %---------- Stand van zaken ---------------------------------------------------
 
 \section{Literatuurstudie}%
 \label{sec:literatuurstudie}
 
-Hier beschrijf je de \emph{state-of-the-art} rondom je gekozen onderzoeksdomein, d.w.z.\ een inleidende, doorlopende tekst over het onderzoeksdomein van je bachelorproef. Je steunt daarbij heel sterk op de professionele \emph{vakliteratuur}, en niet zozeer op populariserende teksten voor een breed publiek. Wat is de huidige stand van zaken in dit domein, en wat zijn nog eventuele open vragen (die misschien de aanleiding waren tot je onderzoeksvraag!)?
+\subsection{Probleemdomein: datalekken en promptaanvallen bij generatieve AI}%
+\label{sec:lit-probleemdomein}
 
-Je mag de titel van deze sectie ook aanpassen (literatuurstudie, stand van zaken, enz.). Zijn er al gelijkaardige onderzoeken gevoerd? Wat concluderen ze? Wat is het verschil met jouw onderzoek?
+Het gebruik van generatieve AI in bedrijven groeit sneller dan het beleid errond. Het beveiligingsbedrijf \textcite{HarmonicSecurity2025a} analyseerde tienduizenden prompts van bedrijfsgebruikers en stelde vast dat 8,5\,\% potentieel gevoelige informatie bevatte. Klantgegevens vormden het grootste aandeel, gevolgd door personeelsdata, juridische en financiële data, security-gerelateerde data en gevoelige broncode. Opvallend is dat een groot deel van die gevoelige prompts via gratis accounts werd verstuurd, waarop de organisatie geen contractuele controle heeft~\autocite{HarmonicSecurity2025a}. Een latere analyse van een miljoen prompts en twintigduizend bestanden naar meer dan 300 AI-tools vond gevoelige data in 4,4\,\% van de prompts en in 22\,\% van de geüploade bestanden; daarnaast namen medewerkers per bedrijf gemiddeld 23 nieuwe, voorheen onbekende AI-tools in gebruik~\autocite{HarmonicSecurity2025b}. Dat laatste illustreert waarom een aanpak met URL-filtering of allowlists per tool moeilijk bij te houden is.
 
-Verwijs bij elke introductie van een term of bewering over het domein naar de vakliteratuur, bijvoorbeeld~\autocite{Hykes2013}! Denk zeker goed na welke werken je refereert en waarom.
+Omdat deze cijfers afkomstig zijn van een leverancier van beveiligingsoplossingen, worden ze aangevuld met onafhankelijk onderzoek. \textcite{Mireshghallah2024} analyseerden echte gesprekken tussen gebruikers en commerciële chatbots en stelden vast dat persoonsgegevens ook opduiken in ogenschijnlijk onschuldige taken, zoals in ongeveer 48\,\% van de vertaalopdrachten en 16\,\% van de opdrachten om code aan te passen. Zij tonen bovendien aan dat klassieke detectie van persoonsgegevens niet volstaat om alle gevoelige inhoud te herkennen, wat het belang onderstreept van het vergelijken van detectietechnieken in deze bachelorproef.
 
-Draag zorg voor correcte literatuurverwijzingen! Een bronvermelding hoort thuis \emph{binnen} de zin waar je je op die bron baseert, dus niet er buiten! Maak meteen een verwijzing als je gebruik maakt van een bron. Doe dit dus \emph{niet} aan het einde van een lange paragraaf. Baseer nooit teveel aansluitende tekst op eenzelfde bron.
+Naast het onbedoeld lekken van data door gebruikers vormen LLM-toepassingen zelf een aanvalsoppervlak. De \textcite{OWASP2024} rangschikt in haar Top 10 for LLM Applications 2025 prompt injection (LLM01) en sensitive information disclosure (LLM02) als de twee grootste risico's. \textcite{Greshake2023} toonden aan dat indirecte prompt injection, waarbij een aanvaller instructies verstopt in data die het model ophaalt (zoals webpagina's, documenten of e-mails), reële toepassingen zoals Bing Chat en code-assistenten kan misbruiken om data te exfiltreren of het gedrag van het model over te nemen. Dit is bijzonder relevant voor interne RAG-toepassingen, die net ontworpen zijn om bedrijfsdocumenten in de context van het model te laden.
 
-Als je informatie over bronnen verzamelt in JabRef, zorg er dan voor dat alle nodige info aanwezig is om de bron terug te vinden (zoals uitvoerig besproken in de lessen Research Methods).
+Ook het regelgevend kader verplicht organisaties om dit gebruik te beheersen. De AVG stelt eisen aan de verwerking en doorgifte van persoonsgegevens~\autocite{AVG2016}, de NIS2-richtlijn verplicht entiteiten in kritieke sectoren tot passende maatregelen voor risicobeheer en incidentmelding~\autocite{NIS2_2022}, en de AI-verordening legt verplichtingen op rond transparantie en logging van AI-systemen~\autocite{AIAct2024}. Het \textcite{NIST2024} vertaalt de risico's van generatieve AI, waaronder informatiebeveiliging, dataprivacy en prompt injection, in een generatief AI-profiel bij het AI Risk Management Framework, met concrete beheersmaatregelen zoals monitoring, toegangscontrole en databescherming.
 
-% Voor literatuurverwijzingen zijn er twee belangrijke commando's:
-% \autocite{KEY} => (Auteur, jaartal) Gebruik dit als de naam van de auteur
-%   geen onderdeel is van de zin.
-% \textcite{KEY} => Auteur (jaartal)  Gebruik dit als de auteursnaam wel een
-%   functie heeft in de zin (bv. ``Uit onderzoek door Doll & Hill (1954) bleek
-%   ...'')
+\subsection{Oplossingsdomein: gateways, detectie van gevoelige data en guardrails}%
+\label{sec:lit-oplossingsdomein}
 
-Je mag deze sectie nog verder onderverdelen in subsecties als dit de structuur van de tekst kan verduidelijken.
+Een centrale AI-gateway combineert verschillende bestaande bouwstenen. Voor het detecteren en maskeren van gevoelige data bestaan open-source toolkits zoals Microsoft Presidio, dat patroonherkenning en named entity recognition combineert om persoonsgegevens te herkennen en te anonimiseren~\autocite{Presidio}. Voor het beschermen van het model zelf beschrijven \textcite{Rebedea2023} NeMo Guardrails, een toolkit waarmee programmeerbare regels (rails) rond een LLM-toepassing kunnen worden gedefinieerd die zowel invoer als uitvoer controleren. \textcite{Inan2023} stellen met Llama Guard een op een LLM gebaseerd model voor dat zowel prompts als antwoorden classificeert als veilig of onveilig, en dat dus als afzonderlijke filterlaag in een gateway bruikbaar is.
+
+Dat zulke verdedigingen niet vanzelfsprekend werken, blijkt uit het werk van \textcite{Liu2024}. Zij formaliseerden prompt-injection-aanvallen en evalueerden systematisch vijf aanvallen en tien verdedigingen op tien LLM's. Hun conclusie is dat bestaande verdedigingen aanvallen slechts gedeeltelijk tegenhouden en vaak een kost hebben in bruikbaarheid. Hun open benchmark (Open-Prompt-Injection) is herbruikbaar voor de evaluatie in deze bachelorproef. Het \textcite{NIST2024} beveelt daarnaast een gelaagde aanpak aan, waarin technische controles gecombineerd worden met monitoring en logging.
+
+\subsection{Positionering van dit onderzoek}%
+\label{sec:positionering}
+
+De bestaande literatuur behandelt datalekken via generatieve AI en promptaanvallen grotendeels afzonderlijk, en evalueert verdedigingen meestal op het niveau van het model of de toepassing. Wat ontbreekt, is een praktijkgerichte evaluatie van een centrale gateway die beide risico's combineert, binnen de concrete context van een securityteam, met aandacht voor de afweging tussen bescherming, false positives en extra responstijd. Dit onderzoek wil die leemte voor de casus Easi invullen.
 
 %---------- Methodologie ------------------------------------------------------
 \section{Methodologie}%
 \label{sec:methodologie}
 
-Hier beschrijf je hoe je van plan bent het onderzoek te voeren. Welke onderzoekstechniek ga je toepassen om elk van je onderzoeksvragen te beantwoorden? Gebruik je hiervoor literatuurstudie, interviews met belanghebbenden (bv.~voor requirements-analyse), experimenten, simulaties, vergelijkende studie, risico-analyse, PoC, \ldots?
+Het onderzoek is een combinatie van een vergelijkende studie en een experimentele evaluatie van een proof-of-concept. Het wordt uitgevoerd tijdens het tweede semester van academiejaar 2026--2027, parallel met de stage bij Easi, en verloopt in zes fasen met een totale geschatte duur van veertien weken. Tabel~\ref{tab:fasen} geeft per fase de deelvragen, de onderzoeksmethode, de geschatte duur en het deliverable weer.
 
-Valt je onderwerp onder één van de typische soorten bachelorproeven die besproken zijn in de lessen Research Methods (bv.\ vergelijkende studie of risico-analyse)? Zorg er dan ook voor dat we duidelijk de verschillende stappen terug vinden die we verwachten in dit soort onderzoek!
+\begin{table*}[t]
+  \centering
+  \small
+  \begin{tabular}{>{\raggedright\arraybackslash}p{3.2cm}>{\raggedright\arraybackslash}p{2.4cm}>{\raggedright\arraybackslash}p{4.2cm}>{\raggedright\arraybackslash}p{1.6cm}>{\raggedright\arraybackslash}p{3.6cm}}
+    \toprule
+    \textbf{Fase} & \textbf{Deelvragen} & \textbf{Methode} & \textbf{Duur} & \textbf{Deliverable} \\
+    \midrule
+    1. Literatuur en requirements & P1--P5, O1 & literatuurstudie, gesprekken met NetSec-team & 3 weken & requirementslijst, threat model \\
+    2. Vergelijkende studie & O1--O4 & long list, short list, criteria & 2 weken & vergelijkingstabel \\
+    3. Testset & O6, O7 & generatie van fictieve, gelabelde data & 1 week & testset en meetscripts \\
+    4. Proof-of-concept & O2, O5 & opzet in sandbox & 3 weken & PoC in GitHub-repo \\
+    5. Experimenten & O3, O4, O6, O8 & experimenten tegenover baselines & 2 weken & meetresultaten \\
+    6. Analyse en advies & O9, hoofdvraag & vergelijkende analyse & 3 weken & advies, bachelorproef \\
+    \bottomrule
+  \end{tabular}
+  \caption{Overzicht van de fasen, methoden, geschatte duur en deliverables.}
+  \label{tab:fasen}
+\end{table*}
 
-Vermijd onderzoekstechnieken die geen objectieve, meetbare resultaten kunnen opleveren. Enquêtes, bijvoorbeeld, zijn voor een bachelorproef informatica meestal \textbf{niet geschikt}. De antwoorden zijn eerder meningen dan feiten en in de praktijk blijkt het ook bijzonder moeilijk om voldoende respondenten te vinden. Studenten die een enquête willen voeren, hebben meestal ook geen goede definitie van de populatie, waardoor ook niet kan aangetoond worden dat eventuele resultaten representatief zijn.
+\paragraph{Fase 1: literatuurstudie en requirementsanalyse (P1--P5, O1).}
+Via een verdiepende literatuurstudie (vakliteratuur, OWASP, NIST en de relevante Europese regelgeving) worden de risico's, aanvalstypes en wettelijke eisen in kaart gebracht. Daarnaast worden gestructureerde gesprekken gevoerd met de co-promotor en leden van het NetSec-team van Easi om te inventariseren welke AI-tools en kanalen in gebruik zijn, welke datacategorieën als gevoelig gelden en welke beperkingen de huidige maatregelen hebben. Er wordt bewust geen enquête gebruikt. Het resultaat is een requirementslijst (geprioriteerd volgens MoSCoW), een threat model en de aanvaardbaarheidsdrempels voor latentie en false positives.
 
-Uit dit onderdeel moet duidelijk naar voor komen dat je bachelorproef ook technisch voldoen\-de diepgang zal bevatten. Het zou niet kloppen als een bachelorproef informatica ook door bv.\ een student marketing zou kunnen uitgevoerd worden.
+\paragraph{Fase 2: vergelijkende studie van tools (O1--O4).}
+Op basis van de requirements wordt een long list van open-source gateways (bv.\ LiteLLM), detectietechnieken voor gevoelige data (regex, Presidio, een klein lokaal taalmodel) en guardrails (NeMo Guardrails, LLM Guard, Llama Guard/Prompt Guard) opgesteld. Aan de hand van objectieve criteria (functionaliteit, licentie, onderhoud, integratiemogelijkheden, resourceverbruik) wordt een short list gekozen voor de proof-of-concept.
 
-Je beschrijft ook al welke tools (hardware, software, diensten, \ldots) je denkt hiervoor te gebruiken of te ontwikkelen.
+\paragraph{Fase 3: opbouw van een fictieve testset (O6, O7).}
+Er wordt een gelabelde, volledig fictieve testset gegenereerd met (a) legitieme prompts zonder gevoelige data, (b) prompts met ingevoegde gevoelige data per categorie uit P2 (bv.\ synthetische namen, IBAN-nummers, API-keys, IP-adressen en netwerkconfiguraties) en (c) aanvalsprompts per aanvalstype uit P3, aangevuld met de Open-Prompt-Injection-benchmark van \textcite{Liu2024}. Omdat geen echte bedrijfsdata gebruikt wordt, is de evaluatie privacyveilig en reproduceerbaar.
 
-Probeer ook een tijdschatting te maken. Hoe lang zal je met elke fase van je onderzoek bezig zijn en wat zijn de concrete \emph{deliverables} in elke fase?
+\paragraph{Fase 4: opzet van de proof-of-concept (O2, O5).}
+In een geïsoleerde sandbox (virtuele machines of containers) wordt de gateway opgezet met Open WebUI als frontend, LiteLLM als gateway, Ollama met een lokaal model en een publieke API als backends. De gekozen detectie- en guardrailcomponenten worden als filterlagen toegevoegd. Firewall- en DNS-regels zorgen ervoor dat AI-verkeer enkel via de gateway kan verlopen. Optioneel worden de logs naar Wazuh gestuurd met detectieregels voor lekpogingen en aanvallen. De volledige configuratie wordt als code bijgehouden in de GitHub-repository.
+
+\paragraph{Fase 5: experimenten (O3, O4, O6, O8).}
+De testset wordt automatisch door verschillende configuraties gestuurd: (1) een baseline zonder bescherming, (2) een baseline met enkel klassieke patroonherkenning (regex), en (3) de gateway met telkens één of meerdere beschermingslagen. Per configuratie worden de precision en recall van de detectie van gevoelige data, de attack success rate, de false-positive rate op legitieme prompts en de extra latentie per verzoek (mediaan en 95e percentiel) gemeten. Elke meting wordt meermaals herhaald om toevalsvariatie te beperken.
+
+\paragraph{Fase 6: analyse, advies en rapportering (O9, hoofdvraag).}
+De resultaten worden vergeleken en gevisualiseerd om de beste afweging tussen bescherming, false positives en latentie te bepalen. Op basis daarvan wordt een advies voor Easi opgesteld en wordt de hoofdonderzoeksvraag beantwoord.
 
 %---------- Verwachte resultaten ----------------------------------------------
 \section{Verwacht resultaat, conclusie}%
 \label{sec:verwachte_resultaten}
 
-Hier beschrijf je welke resultaten je verwacht. Als je metingen en simulaties uitvoert, kan je hier al mock-ups maken van de grafieken samen met de verwachte conclusies. Benoem zeker al je assen en de onderdelen van de grafiek die je gaat gebruiken. Dit zorgt ervoor dat je concreet weet welk soort data je moet verzamelen en hoe je die moet meten.
+De resultaten worden voorgesteld in drie grafieken. Een staafdiagram toont per configuratie (x-as: geen bescherming, enkel regex, gateway met één laag, gateway met alle lagen) de attack success rate in procent (y-as), opgesplitst per aanvalstype. Een tweede grafiek zet per detectietechniek (regex, Presidio, lokaal taalmodel, combinatie) de precision en recall uit per datacategorie. Een derde grafiek toont via boxplots de extra latentie per verzoek in milliseconden voor elke configuratie, met daarnaast de false-positive rate op legitieme prompts.
 
-Wat heeft de doelgroep van je onderzoek aan het resultaat? Op welke manier zorgt jouw bachelorproef voor een meerwaarde?
+Verwacht wordt dat regex goed scoort op sterk gestructureerde data zoals IP-adressen, IBAN-nummers en API-keys, maar zwakker op vrije tekst zoals klantnamen of beschrijvingen van netwerkconfiguraties, waar named entity recognition en een lokaal taalmodel een hogere recall halen. Voor promptaanvallen wordt verwacht dat guardrails de attack success rate duidelijk verlagen ten opzichte van de baseline, maar, in lijn met \textcite{Liu2024}, aanvallen niet volledig tegenhouden, zeker niet bij indirecte prompt injection. Daarnaast wordt verwacht dat LLM-gebaseerde filters zoals Llama Guard de meeste extra latentie veroorzaken, terwijl regex en Presidio weinig vertraging toevoegen.
 
-Hier beschrijf je wat je verwacht uit je onderzoek, met de motivatie waarom. Het is \textbf{niet} erg indien uit je onderzoek andere resultaten en conclusies vloeien dan dat je hier beschrijft: het is dan juist interessant om te onderzoeken waarom jouw hypothesen niet overeenkomen met de resultaten.
-
+Als deze verwachtingen bevestigd worden, luidt de conclusie dat een gelaagde AI-gateway, met lichte filters voor elk verzoek en zwaardere controles waar het risico het grootst is, het lekken van gevoelige data en het slagen van promptaanvallen aanzienlijk vermindert met een aanvaardbare impact op de gebruiker. Voor het NetSec-team van Easi betekent dit dat generatieve AI niet verboden hoeft te worden, maar via één gecontroleerd punt veilig kan worden toegelaten, met centrale logging en zicht voor het securityteam. Ook wanneer de resultaten anders uitvallen, levert het onderzoek een meetopstelling en testset op waarmee Easi toekomstige beschermingsmaatregelen objectief kan evalueren.

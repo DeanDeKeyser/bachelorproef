@@ -1,0 +1,88 @@
+%==============================================================================
+% Onderzoeksvoorstel bachelorproef - Dean De Keyser
+%==============================================================================
+% Gebaseerd op document class `hogent-article'
+% zie <https://github.com/HoGentTIN/latex-hogent-article>
+
+\documentclass{hogent-article}
+
+% Gekleurde kaders voor de verplichte onderdelen
+\usepackage[most]{tcolorbox}
+\usepackage{enumitem}
+\usepackage{array}
+
+\definecolor{kleur-probleemstelling}{RGB}{254,228,163}
+\definecolor{kleur-hoofdvraag}{RGB}{190,220,245}
+\definecolor{kleur-probleemdomein}{RGB}{205,235,195}
+\definecolor{kleur-oplossingsdomein}{RGB}{248,205,230}
+
+\tcbset{
+  voorstelkader/.style={
+    enhanced, breakable,
+    boxrule=0pt, arc=0pt, outer arc=0pt,
+    left=4pt, right=4pt, top=3pt, bottom=4pt,
+    coltitle=black, fonttitle=\bfseries,
+    before skip=8pt, after skip=8pt,
+  }
+}
+
+\newtcolorbox{probleemstelling}{voorstelkader,
+  colback=kleur-probleemstelling, colframe=kleur-probleemstelling,
+  colbacktitle=kleur-probleemstelling, title={Probleemstelling}}
+\newtcolorbox{hoofdonderzoeksvraag}{voorstelkader,
+  colback=kleur-hoofdvraag, colframe=kleur-hoofdvraag,
+  colbacktitle=kleur-hoofdvraag, title={Hoofdonderzoeksvraag}}
+\newtcolorbox{deelvragenprobleemdomein}{voorstelkader,
+  colback=kleur-probleemdomein, colframe=kleur-probleemdomein,
+  colbacktitle=kleur-probleemdomein,
+  title={Deelvragen met betrekking tot het probleemdomein}}
+\newtcolorbox{deelvragenoplossingsdomein}{voorstelkader,
+  colback=kleur-oplossingsdomein, colframe=kleur-oplossingsdomein,
+  colbacktitle=kleur-oplossingsdomein,
+  title={Deelvragen met betrekking tot het oplossingsdomein}}
+
+\newcommand{\kleurvak}[1]{\fcolorbox{#1}{#1}{\rule{0pt}{0.7em}\hspace{1em}}}
+
+% Invoegen bibliografiebestand
+\addbibresource{voorstel.bib}
+
+% Informatie over de opleiding, het vak en soort opdracht
+\studyprogramme{Professionele bachelor toegepaste informatica}
+\course{Bachelorproef}
+\assignmenttype{Onderzoeksvoorstel}
+
+\academicyear{2026-2027}
+
+\title{Secure AI Gateway: datalekpreventie en promptbeveiliging voor veilig gebruik van generatieve AI binnen Easi.}
+
+\author{Dean De Keyser}
+\email{dean.dekeyser@student.hogent.be}
+
+\projectrepo{https://github.com/DeanDeKeyser/bachelorproef}
+
+\supervisor[Co-promotor]{J. Craeymeersch (Easi)}
+
+\specialisation{System \& Network Administrator (focus op security)}
+\keywords{AI-gateway, datalekpreventie, prompt injection, guardrails, LLM-beveiliging}
+
+\begin{document}
+
+\begin{abstract}
+  Medewerkers gebruiken generatieve AI-tools zoals ChatGPT, Copilot en Gemini dagelijks, waardoor gevoelige bedrijfsgegevens buiten de organisatie terechtkomen en interne AI-assistenten kwetsbaar worden voor prompt injection. Binnen het NOC/NetSec-team van Easi ontbreekt een centraal punt waar toegang, beleid, filtering en logging van AI-verkeer samenkomen, terwijl een volledig verbod gebruikers naar shadow AI duwt. Dit onderzoek beantwoordt de vraag in welke mate een centrale AI-gateway met datalekpreventie en promptbeveiliging het lekken van bedrijfsgevoelige data en het slagen van prompt-injection-aanvallen kan verminderen, zonder de bruikbaarheid en responstijd voor medewerkers onaanvaardbaar te verslechteren. Na een literatuurstudie en requirementsanalyse samen met het NetSec-team volgt een vergelijkende studie van open-source gateways, detectietechnieken en guardrails. De beste kandidaten worden gecombineerd in een proof-of-concept in een sandbox en geëvalueerd met een fictieve, reproduceerbare testset tegenover een baseline zonder bescherming en een baseline met enkel klassieke patroonherkenning. Verwacht wordt dat een gelaagde gateway de detectie van gevoelige data en de weerstand tegen promptaanvallen duidelijk verbetert ten opzichte van beide baselines, maar dat geen enkele laag aanvallen volledig tegenhoudt en dat LLM-gebaseerde filters de meeste extra latentie veroorzaken. Als die verwachting bevestigd wordt, kan Easi met een onderbouwde gatewayconfiguratie het gebruik van generatieve AI toelaten in plaats van verbieden, met zicht en controle voor het securityteam.
+\end{abstract}
+
+\noindent Kleurcode verplichte onderdelen:
+\kleurvak{kleur-probleemstelling}~probleemstelling
+\kleurvak{kleur-hoofdvraag}~hoofdonderzoeksvraag
+\kleurvak{kleur-probleemdomein}~deelvragen probleemdomein
+\kleurvak{kleur-oplossingsdomein}~deelvragen oplossingsdomein
+
+\tableofcontents
+
+% De hoofdtekst van het voorstel zit in een apart bestand, zodat het makkelijk
+% kan opgenomen worden in de bijlagen van de bachelorproef zelf.
+\input{voorstel-inhoud}
+
+\printbibliography[heading=bibintoc]
+
+\end{document}
