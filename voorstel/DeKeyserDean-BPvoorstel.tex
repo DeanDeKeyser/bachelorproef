@@ -6,6 +6,39 @@
 
 \documentclass{hogent-article}
 
+% Gekleurde kaders voor de verplichte onderdelen. Ze gebruiken alleen mdframed
+% en xcolor, die hogent-article zelf al laadt: er zijn geen extra pakketten nodig.
+\definecolor{kleur-probleemstelling}{RGB}{254,228,163}
+\definecolor{kleur-hoofdvraag}{RGB}{190,220,245}
+\definecolor{kleur-probleemdomein}{RGB}{205,235,195}
+\definecolor{kleur-oplossingsdomein}{RGB}{248,205,230}
+
+% Gebruik: \begin{kleurkader}{kleur}{titel} ... \end{kleurkader}
+\newenvironment{kleurkader}[2]{%
+  \begin{mdframed}[
+    backgroundcolor=#1, hidealllines=true,
+    innerleftmargin=5pt, innerrightmargin=5pt,
+    innertopmargin=5pt, innerbottommargin=5pt,
+    skipabove=8pt, skipbelow=8pt]%
+  \noindent\textbf{#2}\par\smallskip\noindent\ignorespaces
+}{%
+  \end{mdframed}%
+}
+
+\newenvironment{probleemstelling}%
+  {\kleurkader{kleur-probleemstelling}{Probleemstelling}}{\endkleurkader}
+\newenvironment{hoofdonderzoeksvraag}%
+  {\kleurkader{kleur-hoofdvraag}{Hoofdonderzoeksvraag}}{\endkleurkader}
+\newenvironment{deelvragenprobleemdomein}%
+  {\kleurkader{kleur-probleemdomein}{Deelvragen met betrekking tot het probleemdomein}}{\endkleurkader}
+\newenvironment{deelvragenoplossingsdomein}%
+  {\kleurkader{kleur-oplossingsdomein}{Deelvragen met betrekking tot het oplossingsdomein}}{\endkleurkader}
+
+\newcommand{\kleurvak}[1]{\fcolorbox{#1}{#1}{\rule{0pt}{0.7em}\hspace{1em}}}
+
+% Vermijdt dat lange woorden in de smalle kolommen buiten de marge steken
+\setlength{\emergencystretch}{3em}
+
 % Invoegen bibliografiebestand
 \addbibresource{voorstel.bib}
 
@@ -33,6 +66,12 @@
 \begin{abstract}
   Medewerkers gebruiken generatieve AI-tools zoals ChatGPT, Copilot en Gemini dagelijks, waardoor gevoelige bedrijfsgegevens buiten de organisatie terechtkomen en interne AI-assistenten kwetsbaar worden voor prompt injection. Binnen het NOC/NetSec-team van Easi ontbreekt een centraal punt waar toegang, beleid, filtering en logging van AI-verkeer samenkomen, terwijl een volledig verbod gebruikers naar shadow AI duwt. Dit onderzoek beantwoordt de vraag in welke mate een centrale AI-gateway met datalekpreventie en promptbeveiliging het lekken van bedrijfsgevoelige data en het slagen van prompt-injection-aanvallen kan verminderen, zonder de bruikbaarheid en responstijd voor medewerkers onaanvaardbaar te verslechteren. Na een literatuurstudie en requirementsanalyse samen met het NetSec-team volgt een vergelijkende studie van open-source gateways, detectietechnieken en guardrails. De beste kandidaten worden gecombineerd in een proof-of-concept in een sandbox en geëvalueerd met een fictieve, reproduceerbare testset tegenover een baseline zonder bescherming en een baseline met enkel klassieke patroonherkenning. Verwacht wordt dat een gelaagde gateway de detectie van gevoelige data en de weerstand tegen promptaanvallen duidelijk verbetert ten opzichte van beide baselines, maar dat geen enkele laag aanvallen volledig tegenhoudt en dat LLM-gebaseerde filters de meeste extra latentie veroorzaken. Als die verwachting bevestigd wordt, kan Easi met een onderbouwde gatewayconfiguratie het gebruik van generatieve AI toelaten in plaats van verbieden, met zicht en controle voor het securityteam.
 \end{abstract}
+
+\noindent Kleurcode verplichte onderdelen:
+\kleurvak{kleur-probleemstelling}~probleemstelling
+\kleurvak{kleur-hoofdvraag}~hoofdonderzoeksvraag
+\kleurvak{kleur-probleemdomein}~deelvragen probleemdomein
+\kleurvak{kleur-oplossingsdomein}~deelvragen oplossingsdomein
 
 \tableofcontents
 

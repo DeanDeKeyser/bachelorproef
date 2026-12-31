@@ -5,22 +5,19 @@
 
 Generatieve AI is in korte tijd een dagelijks werkinstrument geworden. Medewerkers gebruiken tools zoals ChatGPT, Copilot en Gemini om teksten te schrijven, code te debuggen of logbestanden samen te vatten, vaak via gratis of persoonlijke accounts. Daarbij komen klantgegevens, personeelsdata, broncode en zelfs netwerkconfiguraties en pentestresultaten in prompts terecht, die buiten de organisatie worden verwerkt. Uit een analyse van tienduizenden prompts van bedrijfsgebruikers blijkt dat 8,5\,\% potentieel gevoelige data bevatte, waarvan 6,9\,\% security-gerelateerd was~\autocite{HarmonicSecurity2025a}. Tegelijk bouwen bedrijven interne AI-assistenten en RAG-toepassingen die kwetsbaar zijn voor prompt injection: een verborgen instructie in een document of e-mail kan het model vertrouwelijke data laten prijsgeven of de systeemprompt laten lekken~\autocite{Greshake2023}.
 
-\paragraph{Probleemstelling}
-
+\begin{probleemstelling}
 Dit onderzoek vertrekt vanuit het NOC/NetSec-team van Easi, waar de bachelorproef in het kader van de stage wordt uitgevoerd. Net als in de meeste organisaties praat elke gebruiker en applicatie er rechtstreeks met een AI-dienst: er is geen centraal punt waar toegang, beleid, filtering en logging van AI-verkeer samenkomen. Daardoor heeft het securityteam geen zicht op welke gevoelige gegevens (zoals credentials, IP-adressen, netwerkconfiguraties of klantinformatie) via prompts de organisatie verlaten, en zijn interne AI-toepassingen onvoldoende beschermd tegen promptaanvallen. Een volledig verbod is geen oplossing, omdat het gebruikers naar niet-goedgekeurde tools (shadow AI) duwt. Het NetSec-team heeft daarom nood aan een onderbouwde, technisch haalbare manier om AI-gebruik veilig toe te laten.
+\end{probleemstelling}
 
 De doelgroep van dit onderzoek is het NOC/NetSec-team van Easi en bij uitbreiding systeem- en netwerkbeheerders en securityteams die het gebruik van generatieve AI in hun organisatie moeten beheersen. Een mogelijke oplossing is een centrale AI-gateway: een tussenlaag waarlangs al het AI-verkeer loopt. Die gateway detecteert en maskeert gevoelige data vóór een prompt de organisatie verlaat, filtert promptaanvallen en ongewenste antwoorden, dwingt toegangsbeleid af en logt alle verzoeken centraal.
 
-\paragraph{Onderzoeksvraag}
-
-De centrale onderzoeksvraag luidt:
-
-\emph{In welke mate kan een centrale AI-gateway met datalekpreventie (detectie en pseudonimisering van gevoelige data) en promptbeveiliging (input- en outputguardrails) het lekken van bedrijfsgevoelige data en het slagen van prompt-injection-aanvallen binnen Easi verminderen, zonder de bruikbaarheid en responstijd voor medewerkers onaanvaardbaar te verslechteren?}
+\begin{hoofdonderzoeksvraag}
+In welke mate kan een centrale AI-gateway met datalekpreventie (detectie en pseudonimisering van gevoelige data) en promptbeveiliging (input- en outputguardrails) het lekken van bedrijfsgevoelige data en het slagen van prompt-injection-aanvallen binnen Easi verminderen, zonder de bruikbaarheid en responstijd voor medewerkers onaanvaardbaar te verslechteren?
+\end{hoofdonderzoeksvraag}
 
 Om de hoofdvraag meetbaar te maken, worden in de eerste fase van het onderzoek samen met het NetSec-team van Easi concrete aanvaardbaarheidsdrempels vastgelegd: een maximale extra latentie per verzoek (mediaan en 95e percentiel) en een maximale false-positive rate op legitieme prompts. Een configuratie van de gateway wordt als geslaagd beschouwd wanneer ze de attack success rate en het aandeel gelekte gevoelige data significant verlaagt ten opzichte van de baseline, en tegelijk binnen deze drempels blijft.
 
-\paragraph{Deelvragen met betrekking tot het probleemdomein}
-
+\begin{deelvragenprobleemdomein}
 \begin{enumerate}
   \item[P1.] Welke AI-tools en -toepassingen gebruiken medewerkers in een IT- en securitybedrijf zoals Easi, en via welke kanalen (webinterface, API, AI-functies in SaaS, IDE-plug-ins)?
   \item[P2.] Welke categorieën gevoelige data lopen het meeste risico om via prompts of uploads te lekken, zoals persoonsgegevens, credentials en API-keys, broncode, IP-adressen en netwerkconfiguraties, en klantinformatie?
@@ -28,9 +25,9 @@ Om de hoofdvraag meetbaar te maken, worden in de eerste fase van het onderzoek s
   \item[P4.] Welke beperkingen hebben bestaande maatregelen zoals klassieke DLP, URL-filtering of een volledig AI-verbod?
   \item[P5.] Welke eisen stellen de AVG, NIS2 en de Europese AI-verordening aan het beheersen en loggen van AI-gebruik?
 \end{enumerate}
+\end{deelvragenprobleemdomein}
 
-\paragraph{Deelvragen met betrekking tot het oplossingsdomein}
-
+\begin{deelvragenoplossingsdomein}
 \begin{enumerate}
   \item[O1.] Welke functies moet een AI-gateway minimaal bieden, zoals authenticatie via SSO, een model-allowlist, rate limiting, input- en outputfiltering en audit logging?
   \item[O2.] Hoe kan een open-source gateway (bv.\ LiteLLM met Open WebUI) veilig worden opgezet in een sandbox, met zowel een lokaal model (Ollama) als een publieke API erachter?
@@ -42,6 +39,7 @@ Om de hoofdvraag meetbaar te maken, worden in de eerste fase van het onderzoek s
   \item[O8.] Hoe presteert de gateway tegenover een baseline zonder bescherming en tegenover een baseline met enkel klassieke maatregelen?
   \item[O9.] Welke combinatie van beschermingslagen biedt de beste afweging tussen bescherming, extra responstijd en false positives voor de eindgebruiker?
 \end{enumerate}
+\end{deelvragenoplossingsdomein}
 
 \paragraph{Onderzoeksdoelstelling}
 
